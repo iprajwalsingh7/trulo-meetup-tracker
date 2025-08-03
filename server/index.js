@@ -42,9 +42,19 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // MongoDB connection
+console.log('Attempting to connect to MongoDB...');
+console.log('MongoDB URI exists:', !!process.env.MONGODB_URI);
+console.log('JWT Secret exists:', !!process.env.JWT_SECRET);
+
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/trulo')
-  .then(() => console.log('Connected to MongoDB'))
-  .catch(err => console.error('MongoDB connection error:', err));
+  .then(() => {
+    console.log('✅ Connected to MongoDB successfully');
+    console.log('Database name:', mongoose.connection.name);
+  })
+  .catch(err => {
+    console.error('❌ MongoDB connection error:', err);
+    console.error('Connection string format check:', process.env.MONGODB_URI ? 'URI provided' : 'No URI provided');
+  });
 
 // Socket.io connection handling
 const activeUsers = new Map(); // userId -> { socketId, location, meetupId }
